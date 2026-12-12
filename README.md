@@ -2,13 +2,14 @@
 
 An automated log of yesterday's weather in Stockholm, built from [SMHI open data](https://www.smhi.se/data/meteorologi/ladda-ner-meteorologiska-observationer) and committed to this repo every morning.
 
-**Days logged:** 47  
-**Last updated:** 2026-12-11 07:17 CET
+**Days logged:** 48  
+**Last updated:** 2026-12-12 07:17 CET
 
 ## Last 14 days
 
 | Date | Max °C | Min °C | Mean °C | Precipitation (mm) | Max wind (m/s) |
 |------|-------:|-------:|--------:|-------------------:|---------------:|
+| 2026-12-11 | 0.2 | -1.1 | -0.6 | 0.0 | 6.0 |
 | 2026-12-10 | 1.3 | -1.7 | -0.2 | 8.7 | 7.0 |
 | 2026-12-09 | 0.7 | -2.5 | -1.0 | 0.0 | 3.0 |
 | 2026-12-08 | 2.6 | 0.3 | 1.4 | 0.0 | 6.0 |
@@ -22,7 +23,6 @@ An automated log of yesterday's weather in Stockholm, built from [SMHI open data
 | 2026-11-30 | 3.9 | 1.6 | 2.3 | 0.1 | 6.0 |
 | 2026-11-29 | 3.7 | 0.1 | 2.0 | 0.0 | 7.0 |
 | 2026-11-28 | 1.4 | -2.4 | -0.0 | 0.0 | 2.0 |
-| 2026-11-27 | 0.4 | -4.1 | -1.6 | 0.0 | 1.0 |
 
 ## All-time records
 
