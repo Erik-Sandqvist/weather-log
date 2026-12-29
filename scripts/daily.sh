@@ -10,6 +10,30 @@ if [ -z "${DAILY_SYNCED:-}" ]; then
   DAILY_SYNCED=1 exec bash scripts/daily.sh "$@"
 fi
 
+# Random rhythm: on a normal day there is a CHANCE percent chance of a commit,
+# but never more than MAX_DAYS_WITHOUT days in a row without one. Skipped days
+# are not lost: update.py backfills them on the next commit.
+# Run with FORCE=1 to always commit.
+CHANCE=50
+MAX_DAYS_WITHOUT=5
+
+today=$(TZ=Europe/Stockholm date +%F)
+last=$(TZ=Europe/Stockholm git log -1 --grep='^Weather log:' --date=format-local:%F --format=%ad)
+if [ -n "$last" ]; then
+  days_since=$(( ($(date -u -d "$today" +%s) - $(date -u -d "$last" +%s)) / 86400 ))
+else
+  days_since=$((MAX_DAYS_WITHOUT + 1))
+fi
+
+if [ "${FORCE:-}" != 1 ] && [ "$days_since" -le "$MAX_DAYS_WITHOUT" ]; then
+  roll=$((RANDOM % 100))
+  if [ "$roll" -ge "$CHANCE" ]; then
+    echo "Skipping today on purpose (random pause). Last log commit: $last, $days_since day(s) ago."
+    exit 0
+  fi
+fi
+echo "Committing today. Last log commit: ${last:-none}, $days_since day(s) ago."
+
 python3 scripts/update.py
 
 git add -A
